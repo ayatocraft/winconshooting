@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NEON FRONTIER BATTLE</title>
+<title>Wincon Shooting BATTLE</title>
 <style>
 :root{color-scheme:dark;--ac:#00e5ff;--mg:#ff2bd6}
 html,body{margin:0;height:100%;background:#0b1020;color:#eaf6ff;font-family:"Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none}
@@ -79,7 +79,7 @@ body{user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 <div id="bl"><div class="bar"><div id="shf" style="background:#3ea6ff"></div></div><div class="bar"><div id="hpf" style="background:#4cd137"></div></div></div>
 <div id="it"></div><div id="br"><div id="wn"></div><div id="am"></div><div id="rl" style="color:#fe3;height:20px"></div></div>
 <div id="tr"></div><div id="kf"></div><div id="tg"></div><div id="lu"></div><div id="sl"></div><div id="vg"></div></div>
-<div id="ov"><h1>NEON FRONTIER</h1><div id="ot"></div><div id="lvt" style="width:min(420px,80vw)"><div id="lvn" style="font-weight:700;margin-bottom:4px"></div><div class="lb"><div id="lvf"></div></div></div>
+<div id="ov"><h1>Wincon Shooting</h1><div id="ot"></div><div id="lvt" style="width:min(420px,80vw)"><div id="lvn" style="font-weight:700;margin-bottom:4px"></div><div class="lb"><div id="lvf"></div></div></div>
 <button data-m="normal">NORMAL ― 100人バトル・1回死んだら終わり</button>
 <button data-m="reload">RELOAD TEAM ― 4人チーム・ダウン/リブート・残機1固定</button>
 <button data-m="solo">RELOAD SOLO ― 個人戦・死んだら残機-1・残機3</button>
@@ -843,5 +843,127 @@ function cpuProps(dt){const now=performance.now();for(const e of E){const u=e.u;
  if((u.hl||0)<1){const sh=nearTo(SHOPS,p.x,p.z,40);if(sh){const d=Math.hypot(sh.m.position.x-p.x,sh.m.position.z-p.z);if(d<5){if(now>(u.shT||0)){u.shT=now+20000;u.hl=(u.hl||0)+2;u.sp=(u.sp||0)+1;}}else{const k=Math.min(1,3*dt/d);p.x+=(sh.m.position.x-p.x)*k;p.z+=(sh.m.position.z-p.z)*k;}}}}}
 (function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);if(playing&&locked){update(dt);busStep(dt);fixBars();carStep(dt);shopStep(dt);extraStep(dt);cpuAnim(dt);armedStep(dt);climbStep(dt);swimStep(dt);cpuSwim(dt);zoneStep(dt);cpuProps(dt);barSync();splitStep(dt);}stormHud();renderAll();})();
 </script>
+<!-- ===== Wincon Shooting パッチ v3: 元HTMLの </body> の直前にこのファイルの中身を丸ごと貼る ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet">
+<style>
+html,body,button,select,input,label{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,sans-serif!important}
+#ov h1,#ps h1,#go h1,#sp h2,#kc h2{font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif!important}
+/* --- モード選択(Fortnite風カード) --- */
+#ov{background:radial-gradient(circle at 50% 25%,#1d3f86,#090e2c 75%)!important;gap:14px}
+#nfRow{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;max-width:96vw;margin:8px 0}
+#ov #nfRow button{min-width:0!important;width:200px;height:290px;padding:0!important;border:3px solid #fff7!important;border-radius:12px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:#fff;overflow:hidden;transition:transform .15s,border-color .15s;box-shadow:0 8px 24px #0009}
+#ov #nfRow button::before{content:"";flex:1}
+#ov #nfRow button::after{content:"▶ PLAY";display:block;width:100%;background:#ffd028;color:#111;font-weight:800;padding:8px 0;letter-spacing:.12em}
+#ov #nfRow button:hover{transform:translateY(-10px) scale(1.05);border-color:#ffe14a!important;color:#fff}
+#ov #nfRow button b{display:block;font-size:25px;line-height:1.2;letter-spacing:.05em;text-shadow:0 2px 10px #000}
+#ov #nfRow button small{display:block;font-size:12px;padding:8px 10px 12px;line-height:1.5;text-shadow:0 1px 4px #000}
+#ov #nfRow [data-m=normal]{background:linear-gradient(165deg,#3a58c8,#141a44 75%)}
+#ov #nfRow [data-m=reload]{background:linear-gradient(165deg,#1fb5a8,#0d2a3a 75%)}
+#ov #nfRow [data-m=solo]{background:linear-gradient(165deg,#d03a98,#2a1040 75%)}
+#ov #nfRow [data-m=fever]{background:linear-gradient(165deg,#f07020,#3a0d0d 75%)}
+/* --- バトル画面レイアウト --- */
+#sl{display:grid!important;grid-template-columns:repeat(5,66px);gap:5px!important;left:auto!important;right:14px;transform:none!important}
+#sl div{min-width:0!important;max-width:none!important;padding:5px 2px!important;font-size:11px!important}
+#br{bottom:124px!important}
+#it{right:auto!important;left:14px;bottom:60px!important;font-size:11px!important;opacity:.9}
+#tg{bottom:210px!important}
+#bl{width:320px!important}.bar{height:16px!important;border-radius:3px}
+/* --- 方角・音の方向 --- */
+#nfCmp{position:absolute;left:50%;top:58px;transform:translateX(-50%);border:1px solid #4df5ff44;border-radius:6px}
+#nfRing{position:absolute;left:50%;top:50%;width:0;height:0}
+.nfp{position:absolute;left:-70px;top:-70px;width:140px;height:140px;animation:nfp .9s both}
+.nfp i{display:block;width:36px;height:7px;margin:0 auto;border-radius:4px;box-shadow:0 0 6px #000}
+@keyframes nfp{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
+#nfFps{position:fixed;top:6px;right:160px;z-index:6;color:#9f9;font:bold 12px sans-serif;text-shadow:0 0 4px #000;display:none;pointer-events:none}
+/* --- 自販機UI --- */
+#nfShop{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;background:#050a18f2}
+#nfShop .pn{width:min(720px,94vw);display:flex;flex-direction:column;gap:12px;align-items:center}
+#nfShop h2{margin:0;color:#22ddff;letter-spacing:.1em;text-shadow:0 0 16px #22ddff}
+#nfI{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;width:100%}
+#nfI button,#nfX{padding:12px 8px;background:#0c2a40;color:#fff;border:2px solid #22ddff;border-radius:8px;font-size:16px;font-weight:800;cursor:pointer}
+#nfI button small{display:block;color:#ffd028;font-size:14px}
+#nfI button:hover,#nfX:hover{background:#22ddff;color:#000}#nfI button:hover small{color:#000}
+#nfI button.no{opacity:.4}
+#nfG{font-size:22px;font-weight:800;color:#ffd028}#nfSm{min-height:20px;color:#9ff;font-size:14px}
+</style>
+<div id="nfShop"><div class="pn"><h2>自販機</h2><div id="nfG"></div><div id="nfI"></div><div id="nfSm"></div><button id="nfX" type="button">閉じる(E)</button></div></div>
+<script>
+addEventListener('load',function(){
+const g$=i=>document.getElementById(i);
+/* ---------- モード選択カード ---------- */
+{const ov=g$('ov'),row=document.createElement('div');row.id='nfRow';
+ const info={normal:['NORMAL','100人バトル<br>1回死んだら終わり'],reload:['RELOAD<br>TEAM','4人チーム・ダウン/リブート<br>残機1固定'],solo:['RELOAD<br>SOLO','個人戦<br>死んだら残機-1・残機3'],fever:['FEVER','弾無限<br>敵が超強い']};
+ const bs=[...ov.querySelectorAll('button[data-m]')];bs[0].parentNode.insertBefore(row,bs[0]);
+ bs.forEach(b=>{const m=info[b.dataset.m];if(m)b.innerHTML='<b>'+m[0]+'</b><small>'+m[1]+'</small>';row.appendChild(b);});
+ const h=document.createElement('p');h.textContent='♪ 画面をクリックするとBGMが流れます';row.after(h);}
+/* ---------- 設定: FPS表示 / 描画距離 ---------- */
+{const sp=g$('sp'),gp=g$('gpn'),mk=h=>{const d=document.createElement('label');d.innerHTML=h;sp.insertBefore(d,gp);};
+ mk('FPS表示<select id="s_fps"><option value="0">OFF</option><option value="1">ON</option></select>');
+ mk('描画距離<select id="s_rd"><option value="0">自動(FPSで調整)</option><option value="70">近い 70m</option><option value="110">普通 110m</option><option value="160">遠い 160m</option><option value="230">最遠 230m</option></select>');
+ const f=g$('s_fps'),r=g$('s_rd');f.value=S.fps?1:0;r.value=S.rd||0;f.onchange=()=>{S.fps=+f.value;sv();};r.onchange=()=>{S.rd=+r.value;sv();};}
+const fe=document.createElement('div');fe.id='nfFps';document.body.appendChild(fe);
+let RD=160,fr=0,ft=performance.now();
+function rdUpdate(n){fr++;if(n-ft<1000)return;const fps=fr*1000/(n-ft);fr=0;ft=n;
+ if(!S.rd){if(playing&&locked){if(fps<38)RD=Math.max(60,RD-25);else if(fps>56)RD=Math.min(240,RD+10);}}else RD=S.rd;
+ fe.style.display=S.fps?'block':'none';fe.textContent=Math.round(fps)+' FPS / 描画 '+Math.round(RD)+'m';
+ sc.fog.near=RD*.4;sc.fog.far=RD*.95;cam.far=RD+40;cam.updateProjectionMatrix();}
+cullPass=function(){const a=RD*RD*1.3,b=RD*RD,c=RD*RD*.64,d=RD*RD*1.2;
+ for(const o of CUL){const dx=o.position.x-P.x,dz=o.position.z-P.z;o.visible=dx*dx+dz*dz<a;}
+ for(const e of E){const dx=e.position.x-P.x,dz=e.position.z-P.z;e.visible=!e.u.car&&dx*dx+dz*dz<b;}
+ for(const g of TM)g.visible=!g.tm.car;
+ for(const l of LT){if(!l.m)continue;const dx=l.m.position.x-P.x,dz=l.m.position.z-P.z;l.m.visible=dx*dx+dz*dz<c;}
+ for(const c2 of CARS){const dx=c2.g.position.x-P.x,dz=c2.g.position.z-P.z;c2.g.visible=!c2.dead&&dx*dx+dz*dz<d;}};
+/* ---------- 遠い銃声は鳴らさない ---------- */
+const _ss=shotSnd;shotSnd=function(w,k){if(k===undefined)k=1;if(k<=.13)return;_ss(w,k);};
+/* ---------- 方角表示 ---------- */
+const hud=g$('hud'),cc=document.createElement('canvas');cc.id='nfCmp';cc.width=440;cc.height=36;hud.appendChild(cc);const cx=cc.getContext('2d');
+const LB={0:'N',45:'NE',90:'E',135:'SE',180:'S',225:'SW',270:'W',315:'NW'};
+function drawCmp(){const w=440,hd=((-yaw*180/PI)%360+360)%360,ppd=4;cx.clearRect(0,0,w,36);cx.fillStyle='#0a1a2acc';cx.fillRect(0,0,w,36);cx.textAlign='center';cx.font='bold 14px sans-serif';
+ for(let a=0;a<360;a+=5){let d=a-hd;if(d>180)d-=360;if(d<-180)d+=360;const x=w/2+d*ppd;if(x<8||x>w-8)continue;const m=a%45===0,t=a%15===0;
+  cx.fillStyle=m?'#fff':'#fffa';cx.fillRect(x-1,m?24:t?27:30,2,m?10:t?7:4);
+  if(m){cx.fillStyle=a===0?'#ff5a5a':'#fff';cx.fillText(LB[a],x,20);}else if(a%15===0){cx.fillStyle='#fff8';cx.font='10px sans-serif';cx.fillText(a,x,22);cx.font='bold 14px sans-serif';}}
+ cx.fillStyle='#ffd028';cx.beginPath();cx.moveTo(w/2-6,0);cx.lineTo(w/2+6,0);cx.lineTo(w/2,8);cx.fill();}
+/* ---------- 銃声の方向(クロスヘア周り) ---------- */
+const ring=document.createElement('div');ring.id='nfRing';hud.appendChild(ring);
+function ping(dx,dz,col){if(ring.children.length>10)return;const d=document.createElement('div');d.className='nfp';d._wa=Math.atan2(-dx,-dz);d.innerHTML='<i style="background:'+col+'"></i>';ring.appendChild(d);setTimeout(()=>d.remove(),900);}
+const _tr=tracer;tracer=function(a,b,c){_tr(a,b,c);if(playing&&a&&(c===0xff3355||c===0x66ccff)){const dx=a.x-P.x,dz=a.z-P.z,d=Math.hypot(dx,dz);if(d>2&&d<60)ping(dx,dz,c===0xff3355?'#ff3355':'#4df');}};
+/* ---------- 遠くの敵も戦う・最終盤は中央へ(ビクロイ不具合対策) ---------- */
+let ff=0;
+function farFight(dt){const F=E.filter(e=>e.u.far&&!e.u.dn&&!e.u.car&&!(e.u.gy>0)&&!e.u.hum);
+ if(stormT>150)for(const e of F){const r=Math.hypot(e.position.x,e.position.z)||1;if(r>25){e.position.x-=e.position.x/r*5*dt;e.position.z-=e.position.z/r*5*dt;}}
+ ff-=dt;if(ff>0)return;ff=1;
+ for(const a of F){if(!E.includes(a))continue;let b=null,bd=45;for(const o of F){if(o===a||o.u.tm===a.u.tm||!E.includes(o))continue;const d=Math.hypot(o.position.x-a.position.x,o.position.z-a.position.z);if(d<bd){bd=d;b=o;}}
+  if(b&&rnd()<.5)hurtE(b,10+rnd()*14,false,2);}}
+/* ---------- チャグチャグ/医療ミストを敵がごくまれにドロップ ---------- */
+const _ke=killE;killE=function(e,mine,nk){const x=e.position.x,z=e.position.z;_ke(e,mine,nk);if(rnd()<.04)mkLoot('h',{t:'chag'},x+1.2,z+.5);else if(rnd()<.03)mkLoot('h',{t:'mist'},x-1.2,z+.5);};
+const _in=interact;interact=function(){if(!inCar&&!hlp&&!nearDown()){const l=pick();if(l&&l.k==='h'&&(l.d.t==='chag'||l.d.t==='mist')){if(l.d.t==='chag')chagV=200;else items.mist=(items.mist|0)+1;sc.remove(l.m);LT.splice(LT.indexOf(l),1);tn(0,700,1200,.1,'sine',.3);tn(.07,1000,1700,.12,'sine',.3);ui();return;}}_in();};
+/* ---------- 自販機: クリックUI(開いている間は全員停止)・増設 ---------- */
+SHOP_ITEMS.forEach(x=>x[0]='-');
+const shp=g$('nfShop');let shopOpen=0;
+function refresh(){g$('nfG').textContent='💰 '+gold+' G';const w=g$('nfI');w.innerHTML='';SHOP_ITEMS.forEach(it=>{const b=document.createElement('button');b.type='button';b.className=gold<it[2]?'no':'';b.innerHTML=it[1]+'<small>'+it[2]+' G</small>';b.onclick=()=>{if(gold<it[2]){g$('nfSm').textContent='ゴールドが足りない';return;}gold-=it[2];it[3]();ui();g$('nfSm').textContent=it[1]+'を購入';refresh();};w.appendChild(b);});}
+function openShop(){shopOpen=1;document.exitPointerLock();refresh();g$('nfSm').textContent='';shp.style.display='flex';}
+function closeShop(){shopOpen=0;shp.style.display='none';R.domElement.requestPointerLock();}
+g$('nfX').onclick=closeShop;
+document.addEventListener('pointerlockchange',()=>{if(shopOpen)g$('ps').style.display='none';});
+addEventListener('keydown',e=>{if(shopOpen){if(!e.repeat&&KB.use.includes(e.code)){e.stopImmediatePropagation();closeShop();}return;}
+ if(!playing||!locked||dead||inCar||e.repeat||!KB.use.includes(e.code))return;if(pick()||!nearOf(SHOPS,5))return;e.stopImmediatePropagation();e.preventDefault();openShop();},true);
+const _sh=shopStep;shopStep=function(dt){_sh(dt);if(playing&&!dead&&!inCar&&nearOf(SHOPS,5)&&!pick())g$('pr').textContent='[E] 自販機を使う';};
+function mkShop(x,z){const g=new T.Group(),b=new T.Mesh(new T.BoxGeometry(3,1.2,1.2),new T.MeshStandardMaterial({color:0x223355})),r=new T.Mesh(new T.BoxGeometry(3.4,.2,1.6),new T.MeshStandardMaterial({color:0x22ddff,emissive:0x22ddff,emissiveIntensity:.6})),pl=new T.Mesh(new T.BoxGeometry(.2,2.2,.2),new T.MeshStandardMaterial({color:0x888888}));
+ b.position.y=.6;r.position.y=2.2;pl.position.set(-1.5,1.1,.5);const pr=pl.clone();pr.position.x=1.5;g.add(b,r,pl,pr);g.position.set(x,Hh(x,z),z);sc.add(g);SHOPS.push({m:g});}
+const _sp=spawnProps;spawnProps=function(){_sp();try{towns.forEach((tw,i)=>{const o=i>3?[8,8]:[-9,7],x=tw[0]+o[0],z=tw[1]+o[1];if(Hh(x,z)>.4)mkShop(x,z);});}catch(e){console.error(e);}};
+/* ---------- 選択画面BGM(WebAudio自動生成) ---------- */
+['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{try{initAudio();if(AC.state==='suspended')AC.resume();}catch(e){}}));
+const CHD=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]],BSS=[55,43.65,65.4,49];let bst=0;
+setInterval(()=>{if(playing||!AC||AC.state!=='running'||getComputedStyle(g$('ov')).display==='none')return;
+ const s=bst++,c=Math.floor(s/8)%4,k=s%8,ch=CHD[c],f=ch[[0,1,2,1,0,1,2,1][k]]*2;
+ tn(0,f,f,.22,'triangle',.08);if(k%4===0)tn(0,BSS[c],BSS[c],.55,'sine',.18);
+ if(k===0||k===6)tn(0,ch[2]*4,ch[2]*4,.3,'square',.02);if(k%2===0)nz(0,.05,'highpass',7000,1,.035);if(k===4)nz(0,.12,'bandpass',1800,1,.07);},270);
+/* ---------- メインループ ---------- */
+let lt=performance.now();
+(function L(){requestAnimationFrame(L);const n=performance.now(),dt=Math.min(.1,(n-lt)/1000);lt=n;rdUpdate(n);
+ if(playing){drawCmp();for(const c of ring.children)c.style.transform='rotate('+(-(c._wa-yaw)*180/PI)+'deg)';if(locked)farFight(dt);}})();
+});
+</script>
+
 </body>
 </html>
